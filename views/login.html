@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillRoads - Login</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'VT323', monospace;
+            background-color: #1E1E2E;
+            color: #F2F2F2;
+            background-image:
+                linear-gradient(rgba(30, 30, 46, 0.95), rgba(30, 30, 46, 0.95)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2334344A' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .pixel-border {
+            border-style: solid;
+            border-width: 4px;
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H2V2H0V0Z" fill="%23F2F2F2"/><path d="M2 0H4V2H2V0Z" fill="%23C0C0C0"/><path d="M4 0H6V2H4V0Z" fill="%23F2F2F2"/><path d="M0 2H2V4H0V2Z" fill="%23C0C0C0"/><path d="M4 2H6V4H4V2Z" fill="%23C0C0C0"/><path d="M0 4H2V6H0V4Z" fill="%23F2F2F2"/><path d="M2 4H4V6H2V4Z" fill="%23C0C0C0"/><path d="M4 4H6V6H4V4Z" fill="%23F2F2F2"/></svg>');
+            border-image-outset: 2;
+            position: relative;
+        }
+        .pixel-border-inset {
+             border-style: solid;
+            border-width: 4px;
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H2V2H0V0Z" fill="%23555568"/><path d="M2 0H4V2H2V0Z" fill="%23888898"/><path d="M4 0H6V2H4V0Z" fill="%23555568"/><path d="M0 2H2V4H0V2Z" fill="%23888898"/><path d="M4 2H6V4H4V2Z" fill="%23888898"/><path d="M0 4H2V6H0V4Z" fill="%23555568"/><path d="M2 4H4V6H2V4Z" fill="%23888898"/><path d="M4 4H6V6H4V4Z" fill="%23555568"/></svg>');
+            border-image-outset: 2;
+        }
+        .text-shadow {
+            text-shadow: 2px 2px #111118;
+        }
+        .input-pixel {
+            background-color: #34344A;
+            border-style: solid;
+            border-width: 4px;
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H2V2H0V0Z" fill="%23555568"/><path d="M2 0H4V2H2V0Z" fill="%23888898"/><path d="M4 0H6V2H4V0Z" fill="%23555568"/><path d="M0 2H2V4H0V2Z" fill="%23888898"/><path d="M4 2H6V4H4V2Z" fill="%23888898"/><path d="M0 4H2V6H0V4Z" fill="%23555568"/><path d="M2 4H4V6H2V4Z" fill="%23888898"/><path d="M4 4H6V6H4V4Z" fill="%23555568"/></svg>');
+            border-image-outset: 2px;
+            color: #F2F2F2;
+            padding: 0.75rem 1rem;
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+            width: 100%;
+            transition: all 0.2s;
+        }
+        .input-pixel:focus {
+            outline: none;
+            border-image-source: url('data:image/svg+xml;utf8,<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H2V2H0V0Z" fill="%234A90E2"/><path d="M2 0H4V2H2V0Z" fill="%235AA0F2"/><path d="M4 0H6V2H4V0Z" fill="%234A90E2"/><path d="M0 2H2V4H0V2Z" fill="%235AA0F2"/><path d="M4 2H6V4H4V2Z" fill="%235AA0F2"/><path d="M0 4H2V6H0V4Z" fill="%234A90E2"/><path d="M2 4H4V6H2V4Z" fill="%235AA0F2"/><path d="M4 4H6V6H4V4Z" fill="%234A90E2"/></svg>');
+        }
+        .form-checkbox-pixel {
+            appearance: none;
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-color: #34344A;
+            border-style: solid;
+            border-width: 4px;
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H2V2H0V0Z" fill="%23555568"/><path d="M2 0H4V2H2V0Z" fill="%23888898"/><path d="M4 0H6V2H4V0Z" fill="%23555568"/><path d="M0 2H2V4H0V2Z" fill="%23888898"/><path d="M4 2H6V4H4V2Z" fill="%23888898"/><path d="M0 4H2V6H0V4Z" fill="%23555568"/><path d="M2 4H4V6H2V4Z" fill="%23888898"/><path d="M4 4H6V6H4V4Z" fill="%23555568"/></svg>');
+            border-image-outset: 2px;
+            position: relative;
+            cursor: pointer;
+            vertical-align: middle;
+            margin-right: 0.5rem;
+        }
+        .form-checkbox-pixel:checked::after {
+            content: "X";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #FFD700;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-[#1E1E2E] text-[#F2F2F2]">
+<div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden">
+<header class="sticky top-0 z-50 bg-[#282838]/80 backdrop-blur-sm border-b-4 border-[#111118]">
+<div class="container mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+<a class="flex items-center gap-3" href="/">
+<svg class="h-10 w-10 text-[#FFD700]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 17V7l8-4 8 4v10l-8 4-8-4z"></path>
+<path d="M4 7l8 4 8-4"></path>
+<path d="M12 15V11"></path>
+</svg>
+<h2 class="text-3xl font-bold text-shadow">SkillRoads</h2>
+</a>
+<nav class="hidden md:flex items-center gap-6 text-xl">
+<a class="hover:text-[#FFD700] transition-colors" href="/#roadmaps">Roadmaps</a>
+<a class="hover:text-[#FFD700] transition-colors" href="/#features">Features</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="text-lg hover:text-[#FFD700] transition-colors" href="/signup">Sign Up</a>
+<button class="md:hidden text-white">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<div class="max-w-md w-full space-y-8">
+<div class="bg-[#282838] p-8 pixel-border">
+<div>
+<h2 class="text-center text-4xl font-bold text-shadow">Login to your Account</h2>
+<p class="mt-2 text-center text-xl text-gray-400">
+Welcome back, adventurer!
+</p>
+</div>
+<form action="/user/signin" class="mt-8 space-y-6" method="POST">
+<div class="space-y-4">
+<div>
+<label class="sr-only" for="exampleInputEmail1">Email address</label>
+<input
+            type="email"
+            name="email"
+            class="form-control"
+            id="exampleInputEmail1"
+            aria-describedby="emailHelp"
+          /></div>
+<div>
+<label class="sr-only" for="exampleInputPassword1">Password</label>
+   <input
+            name="password"
+            type="password"
+            class="form-control"
+            id="exampleInputPassword1"
+          />
+         </div>
+</div>
+<div class="flex items-center justify-between text-lg">
+<div class="flex items-center">
+<input class="form-checkbox-pixel" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block text-white" for="remember-me">
+Remember me
+</label>
+</div>
+
+</div>
+<div>
+<button class="group relative w-full flex justify-center h-14 px-8 items-center text-xl font-bold text-white bg-[#4CAF50] pixel-border hover:bg-[#5CBF60] transition-colors active:translate-y-px" type="submit">
+Login
+</button>
+</div>
+</form>
+<div class="mt-6 text-center text-lg">
+<p>Don't have an account? <a class="font-medium text-[#4A90E2] hover:text-[#5AA0F2]" href="/signup">Sign up</a></p>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

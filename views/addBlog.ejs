@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Add New Blog</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+<!-- Quill Editor CSS -->
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .shape { position: absolute; animation: float 6s ease-in-out infinite; opacity: 0.5; }
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+  }
+  .shape.triangle { border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 20px solid #ff7f50; }
+  .shape.circle { width: 20px; height: 20px; border-radius: 50%; background: #50C878; }
+  .shape.square { width: 20px; height: 20px; background: #4A90E2; }
+</style>
+</head>
+<body class="bg-gray-50 relative overflow-x-hidden">
+
+<%- include('./partials/nav') %>
+
+<!-- Floating Shapes -->
+<div class="shape triangle top-10 left-10"></div>
+<div class="shape circle top-1/2 right-20"></div>
+<div class="shape square bottom-20 left-1/3"></div>
+
+<div class="max-w-3xl mx-auto mt-12 p-6 border-4 border-black shadow-lg bg-white rounded-lg space-y-6">
+
+  <h1 class="text-3xl font-bold text-center">Add New Blog</h1>
+
+  <form action="/blog" method="post" enctype="multipart/form-data" class="flex flex-col gap-6">
+
+    <!-- Cover Image -->
+  <div class="flex flex-col">
+      <label for="coverImage" class="mb-2 font-semibold">Cover Image</label>
+      <input type="file" id="coverImage" name="coverImage" class="border p-2 rounded-md focus:outline-none"/>
+    </div>
+
+    <!-- Title -->
+    <div class="flex flex-col">
+      <label for="title" class="mb-2 font-semibold">Title</label>
+      <input type="text" id="title" name="title" class="border p-2 rounded-md focus:outline-none"/>
+    </div>
+
+    <!-- Body -->
+    <div class="flex flex-col">
+      <label for="editor" class="mb-2 font-semibold">Body</label>
+      <div id="editor" class="h-64 border rounded-md"></div>
+      <!-- Hidden textarea to submit HTML -->
+      <textarea name="body" id="body" class="hidden"></textarea>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition">Submit</button>
+
+  </form>
+</div>
+
+<!-- Quill JS -->
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+<script>
+  const quill = new Quill('#editor', {
+    theme: 'snow',
+    placeholder: 'Write your blog here...',
+    modules: {
+      toolbar: [
+        [{ header: [1, 2, 3, false] }],
+        ['bold', 'italic', 'underline', 'strike'],
+        [{ list: 'ordered' }, { list: 'bullet' }],
+        ['link', 'image'],
+        ['clean']
+      ]
+    }
+  });
+
+  // On submit, copy HTML to textarea
+  const form = document.querySelector('form');
+  form.addEventListener('submit', () => {
+    document.getElementById('body').value = quill.root.innerHTML;
+  });
+</script>
+
+</body>
+</html>

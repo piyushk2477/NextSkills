@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create New Post - SkillRoads</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'VT323', monospace;
+            background-color: #1E1E2E;
+            color: #F2F2F2;
+            background-image:
+                linear-gradient(rgba(30, 30, 46, 0.95), rgba(30, 30, 46, 0.95)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2334344A' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .pixel-border {
+            border-style: solid;
+            border-width: 4px;
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H2V2H0V0Z" fill="%23F2F2F2"/><path d="M2 0H4V2H2V0Z" fill="%23C0C0C0"/><path d="M4 0H6V2H4V0Z" fill="%23F2F2F2"/><path d="M0 2H2V4H0V2Z" fill="%23C0C0C0"/><path d="M4 2H6V4H4V2Z" fill="%23C0C0C0"/><path d="M0 4H2V6H0V4Z" fill="%23F2F2F2"/><path d="M2 4H4V6H2V4Z" fill="%23C0C0C0"/><path d="M4 4H6V6H4V4Z" fill="%23F2F2F2"/></svg>');
+            border-image-outset: 2;
+            position: relative;
+        }
+        .pixel-border-inset {
+             border-style: solid;
+            border-width: 4px;
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H2V2H0V0Z" fill="%23555568"/><path d="M2 0H4V2H2V0Z" fill="%23888898"/><path d="M4 0H6V2H4V0Z" fill="%23555568"/><path d="M0 2H2V4H0V2Z" fill="%23888898"/><path d="M4 2H6V4H4V2Z" fill="%23888898"/><path d="M0 4H2V6H0V4Z" fill="%23555568"/><path d="M2 4H4V6H2V4Z" fill="%23888898"/><path d="M4 4H6V6H4V4Z" fill="%23555568"/></svg>');
+            border-image-outset: 2;
+        }
+        .text-shadow {
+            text-shadow: 2px 2px #111118;
+        }
+        .form-input {
+            background-color: #34344A;
+            border: 2px solid #555568;
+            color: #F2F2F2;
+            padding: 0.75rem 1rem;
+            font-size: 1.25rem;
+            width: 100%;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .form-input:focus {
+            border-color: #FFD700;
+            box-shadow: 0 0 0 2px #FFD700;
+        }
+        .form-textarea {
+            min-height: 250px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body class="bg-[#1E1E2E] text-[#F2F2F2]">
+<div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden">
+<header class="sticky top-0 z-50 bg-[#282838]/80 backdrop-blur-sm border-b-4 border-[#111118]">
+<div class="container mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<svg class="h-10 w-10 text-[#FFD700]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 17V7l8-4 8 4v10l-8 4-8-4z"></path>
+<path d="M4 7l8 4 8-4"></path>
+<path d="M12 15V11"></path>
+</svg>
+<h2 class="text-3xl font-bold text-shadow">SkillRoads</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6 text-xl">
+<a class="hover:text-[#FFD700] transition-colors" href="#">Dashboard</a>
+<a class="hover:text-[#FFD700] transition-colors" href="#">My Posts</a>
+<a class="hover:text-[#FFD700] transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-4">
+<span class="hidden sm:inline text-xl">User123</span>
+<img alt="User avatar" class="h-12 w-12 pixel-border" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACa4oKnRhjHavjJLWDVMhu3p600bDbjMRAgMu9iP_XZCnuzLne4jfK1j2ExYf8_PvPtTLm1NNoymDCMevF-OFbiDWP37WooWanGoioEFWeMCTSHM8JBu2R7-q7xRsdPUukhQpHhF5ZL_PSjIGBaORT3zSZSmMN1pNB83Rou6i8t49DRObAfrrPdfFh63-UyGKysrLNMA6rdPAJiTYjPo46_QYcdbNQ_t35HxfDUchdmWJCbFbq0CsgFhmQno_rYK6MStNUFlb4RCZV"/>
+</div>
+<button class="md:hidden text-white">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<section class="py-12 md:py-20">
+<div class="container mx-auto px-4 sm:px-6">
+<div class="max-w-4xl mx-auto">
+<h1 class="text-4xl md:text-5xl font-bold text-shadow mb-8">Create New Post</h1>
+<form class="bg-[#34344A] p-6 md:p-8 pixel-border-inset space-y-6" action="/blog" method="post" enctype="multipart/form-data">
+<div>
+<label class="text-2xl font-bold block mb-2" for="title">Post Title</label>
+<input
+            type="text"
+            class="form-control"
+            id="title"
+            name="title"
+            aria-describedby="title"
+          /></div>
+<div>
+<label class="text-2xl font-bold block mb-2" for="body">Content</label>
+<textarea class="form-input form-textarea" id="body" name="body" placeholder="Write your masterpiece here..."></textarea>
+</div>
+<div>
+<label for="coverImage" class="form-label">Cover Image</label>
+          <input
+            type="file"
+            class="form-control"
+            id="coverImage"
+            name="coverImage"
+            aria-describedby="coverImage"
+          />
+</div>
+
+<div class="flex flex-col sm:flex-row justify-end items-center gap-4 pt-4">
+<button class="bg-[#4A90E2] text-white font-bold h-12 px-6 inline-flex items-center justify-center text-xl pixel-border hover:bg-[#5AA0F2] transition-colors w-full sm:w-auto active:translate-y-px" type="submit">Publish Post</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-[#111118] text-white text-lg mt-auto">
+<div class="container mx-auto px-4 sm:px-6 py-8">
+<div class="flex flex-col sm:flex-row justify-between items-center">
+<p class="text-gray-500 text-base">© 2024 SkillRoads. All rights reserved.</p>
+<div class="flex gap-4 mt-4 sm:mt-0">
+<a class="text-gray-500 hover:text-white" href="#">
+<svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+<path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
+</svg>
+</a>
+<a class="text-gray-500 hover:text-white" href="#">
+<svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.286 2.89 7.897 6.84 9.143.5.092.682-.217.682-.482 0-.237-.008-.868-.013-1.703-2.812.605-3.4-1.343-3.4-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>

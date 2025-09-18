@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blog Post - The Art of Pixel Perfect Design</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'VT323', monospace;
+            background-color: #0d0d1a;
+            color: #e0e0e0;
+            background-image:
+                linear-gradient(rgba(13, 13, 26, 0.97), rgba(13, 13, 26, 0.97)),
+                url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231a1a33' fill-opacity='0.6'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.59l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .pixel-border {
+            border-style: solid;
+            border-width: 4px;
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H2V2H0V0Z" fill="%23e0e0e0"/><path d="M2 0H4V2H2V0Z" fill="%23a0a0a0"/><path d="M4 0H6V2H4V0Z" fill="%23e0e0e0"/><path d="M0 2H2V4H0V2Z" fill="%23a0a0a0"/><path d="M4 2H6V4H4V2Z" fill="%23a0a0a0"/><path d="M0 4H2V6H0V4Z" fill="%23e0e0e0"/><path d="M2 4H4V6H2V4Z" fill="%23a0a0a0"/><path d="M4 4H6V6H4V4Z" fill="%23e0e0e0"/></svg>');
+            position: relative;
+        }
+        .pixel-border-inset {
+            border-style: solid;
+            border-width: 4px;
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H2V2H0V0Z" fill="%23262640"/><path d="M2 0H4V2H2V0Z" fill="%23404066"/><path d="M4 0H6V2H4V0Z" fill="%23262640"/><path d="M0 2H2V4H0V2Z" fill="%23404066"/><path d="M4 2H6V4H4V2Z" fill="%23404066"/><path d="M0 4H2V6H0V4Z" fill="%23262640"/><path d="M2 4H4V6H2V4Z" fill="%23404066"/><path d="M4 4H6V6H4V4Z" fill="%23262640"/></svg>');
+        }
+        .text-shadow {
+            text-shadow: 2px 2px #000000;
+        }
+        .pixel-image {
+             image-rendering: pixelated;
+             image-rendering: -moz-crisp-edges;
+             image-rendering: crisp-edges;
+        }
+    </style>
+</head>
+<body class="bg-[#0d0d1a] text-[#e0e0e0]">
+<div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden">
+<header class="sticky top-0 z-50 bg-[#1a1a33]/90 backdrop-blur-sm border-b-4 border-[#000000]">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-3" href="#">
+<svg class="h-10 w-10 text-[#ff47da]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+</svg>
+<h2 class="text-3xl font-bold text-shadow hidden sm:block">PixelBlog</h2>
+</a>
+</div>
+<nav class="hidden md:flex items-center gap-6 text-xl">
+<a class="hover:text-[#ff47da] transition-colors" href="#">Home</a>
+<a class="hover:text-[#ff47da] transition-colors" href="#">About</a>
+<a class="hover:text-[#ff47da] transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="md:hidden text-white">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-8">
+<article class="bg-[#1a1a33] pixel-border p-6 md:p-8">
+<header class="mb-8 border-b-4 border-dashed border-[#404066] pb-6">
+<h1 class="text-4xl md:text-5xl font-bold text-shadow text-[#79e2f2]"><%= blog.title %></h1>
+
+</header>
+<div class="prose prose-lg max-w-none text-[#e0e0e0] text-xl" style="font-family: 'VT323', monospace;">
+<img alt="Pixel art cityscape" class="my-8 pixel-border pixel-image w-full h-auto object-cover" src="<%= blog.coverImageURL %>"/>
+
+<h2 class="text-3xl font-bold text-[#f0a5e8] mt-10 mb-4"><pre class="mt-3"><%= blog.body %></pre></h2>
+
+  <div class="container mt-4">
+      <img src="<%= blog.createdBy.profileImageURL %>" width="50px" /> <%=
+      blog.createdBy.fullName %>
+    </div>
+
+</div>
+
+</article>
+  <div class="mt-3">
+        <% comments.forEach(comment => { %>
+        <div>
+          <img src="<%= comment.createdBy.profileImageURL %>" width="50px" />
+          <%= comment.createdBy.fullName %>
+          <pre><%= comment.content %></pre>
+        </div>
+        <% }) %>
+      </div>
+</div>
+<aside class="col-span-12 lg:col-span-4">
+<div class="sticky top-24 space-y-8">
+<div class="bg-[#1a1a33] pixel-border p-6">
+<h3 class="text-2xl font-bold text-shadow text-[#79e2f2] mb-4 border-b-2 border-dashed border-[#404066] pb-2">About the Author</h3>
+<div class="flex items-center gap-4">
+<img alt="Author avatar" class="h-20 w-20 pixel-border pixel-image" src="https://lh3.googleusercontent.com/a-/ALV-UjV_4425u1sMAdDdGj3NEWTj0wB3Yg1e1qL1HwY-8V5g4J4=s48-c-br100-rw"/>
+<div>
+<h4 class="text-xl font-bold text-[#f0a5e8]">Alex "Pixel" Chen</h4>
+<p class="text-lg text-gray-400">Digital Artist &amp; Retro Enthusiast</p>
+</div>
+</div>
+<p class="mt-4 text-lg">Alex has been pushing pixels since the 8-bit era. When not crafting pixel art, he's probably playing a classic RPG or tinkering with a vintage synth.</p>
+</div>
+<div class="bg-[#1a1a33] pixel-border p-6">
+<h3 class="text-2xl font-bold text-shadow text-[#79e2f2] mb-4 border-b-2 border-dashed border-[#404066] pb-2">Popular Posts</h3>
+<ul class="space-y-3 text-lg">
+<li><a class="flex items-center gap-2 hover:text-[#ff47da] transition-colors" href="#"><span>&gt;</span> The History of Chiptune Music</a></li>
+<li><a class="flex items-center gap-2 hover:text-[#ff47da] transition-colors" href="#"><span>&gt;</span> Top 5 Pixel Art Editors in 2024</a></li>
+<li><a class="flex items-center gap-2 hover:text-[#ff47da] transition-colors" href="#"><span>&gt;</span> Deconstructing the NES Palette</a></li>
+<li><a class="flex items-center gap-2 hover:text-[#ff47da] transition-colors" href="#"><span>&gt;</span> Game Dev for Beginners</a></li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<footer class="bg-[#000000] text-white text-lg border-t-4 border-[#1a1a33]">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+<p class="text-gray-400">© 2024 PixelBlog. All pixels meticulously placed.</p>
+<p class="text-gray-500 mt-2">Crafted with <span class="text-[#ff47da]">❤</span> on a CRT monitor.</p>
+</div>
+</footer>
+</div>
+
+</body></html>
