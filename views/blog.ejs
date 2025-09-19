@@ -43,14 +43,7 @@
     margin-bottom: 1.5rem;
     padding-left: 1rem;
   }
-  .roadmap-item::before {
-    content: '➤';
-    position: absolute;
-    left: -2px;
-    top: 0;
-    color: #6366f1; /* arrow color */
-    font-size: 1rem;
-  }
+
 </style>
 </head>
 <body class="relative overflow-x-hidden">
@@ -74,6 +67,14 @@
       <img src="<%= blog.createdBy?.profileImageURL || '/default-avatar.png' %>" alt="<%= blog.createdBy?.fullName || 'Unknown Author' %>" class="w-12 h-12 rounded-full border border-gray-300">
       <span class="font-semibold text-gray-800"><%= blog.createdBy?.fullName || 'Unknown Author' %></span>
     </div>
+
+ 
+
+
+
+
+
+
 
     <!-- Blog Body -->
     <div class="ql-editor max-w-none text-gray-900">

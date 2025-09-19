@@ -1,12 +1,11 @@
 const { Router } = require("express");
-const multer = require("multer");
+
 const sanitizeHtml = require("sanitize-html");
 
 const Blog = require("../models/blog");
 const Comment = require("../models/comment");
 
-const { storage } = require("../config/cloudinary"); // <-- Cloudinary storage
-const upload = multer({ storage });
+const { upload } = require("../config/cloudinary");//multer k liye
 
 const router = Router();
 
@@ -34,7 +33,10 @@ router.post("/comment/:blogId", async (req, res) => {
 });
 
 // Create new blog
-router.post("/", upload.single("coverImage"), async (req, res) => {
+router.post("/",  upload.fields([
+    { name: "coverImage", maxCount: 1 },
+  ]), async (req, res) => {
+     console.log("Uploaded Files:", req.files);
   const { title, body } = req.body;
 
   const sanitizedBody = sanitizeHtml(body, {
@@ -50,14 +52,13 @@ router.post("/", upload.single("coverImage"), async (req, res) => {
     }
   });
 
-  // Use Cloudinary URL instead of local path
-  const coverImageURL = req.file.path;
+  
 
   const blog = await Blog.create({
     title,
     body: sanitizedBody,
     createdBy: req.user._id,
-    coverImageURL,
+    coverImageURL: req.files.coverImage ? req.files.coverImage[0].path : null,
   });
 
   return res.redirect(`/blog/${blog._id}`);
